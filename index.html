@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sun & Moon Riverside Hotel — Chairman Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-pale: #F9F4E8;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --navy-light: #243D56;
+    --cream: #FDFAF4;
+    --warm-white: #FFF8EE;
+    --text-primary: #1A1A1A;
+    --text-secondary: #555;
+    --text-muted: #888;
+    --border: rgba(201,168,76,0.2);
+    --border-light: rgba(201,168,76,0.1);
+    --success-bg: #EAF4E8; --success-txt: #2A6E1F;
+    --warn-bg: #FEF3DC; --warn-txt: #7A4E00;
+    --danger-bg: #FDECEA; --danger-txt: #8B1A1A;
+    --info-bg: #E8F0FB; --info-txt: #1A3F7A;
+    --pink-bg: #FBE8F2; --pink-txt: #7A1A52;
+    --gray-bg: #F2F0EB; --gray-txt: #4A4A45;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--navy);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--gold);
+  }
+  .header-left { display: flex; align-items: center; gap: 1rem; }
+  .hotel-monogram {
+    width: 48px; height: 48px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .header-text {}
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 500;
+    color: var(--gold);
+    letter-spacing: .04em;
+  }
+  .hotel-sub { font-size: 11px; color: rgba(255,255,255,.5); letter-spacing: .1em; text-transform: uppercase; margin-top: 1px; }
+  .header-right { text-align: right; }
+  .greeting { font-family: 'Playfair Display', serif; font-size: 16px; color: #fff; font-weight: 400; }
+  .date-time { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 3px; }
+
+  /* ── Layout ── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
+
+  /* ── Section Label ── */
+  .sec {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold);
+    margin: 2rem 0 .8rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* ── Metric Cards ── */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .metric {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: .9rem 1rem;
+  }
+  .metric .lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .metric .val { font-size: 22px; font-weight: 500; color: var(--text-primary); line-height: 1; }
+  .metric .sub { font-size: 11px; margin-top: 5px; }
+  .up { color: #2A6E1F; } .dn { color: #8B1A1A; } .neu { color: var(--text-muted); }
+
+  /* ── Cards ── */
+  .card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+  }
+  .card h3 {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .75rem;
+  }
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--border-light);
+    font-size: 13px; color: var(--text-primary);
+  }
+  .row:last-child { border-bottom: none; }
+  .row .v { font-weight: 500; }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block; font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .bo { background: var(--success-bg); color: var(--success-txt); }
+  .bw { background: var(--warn-bg); color: var(--warn-txt); }
+  .br { background: var(--danger-bg); color: var(--danger-txt); }
+  .bi { background: var(--info-bg); color: var(--info-txt); }
+  .bp { background: var(--pink-bg); color: var(--pink-txt); }
+  .bg { background: var(--gray-bg); color: var(--gray-txt); }
+
+  /* ── Grid helpers ── */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+  /* ── Event Cards ── */
+  .event-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--gold);
+  }
+  .event-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .6rem; gap: 1rem; }
+  .event-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .event-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .event-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .5rem; }
+  .pill { font-size: 11px; padding: 2px 9px; border-radius: 20px; font-weight: 400; }
+  .pill-room   { background: #E8F0FB; color: #1A3F7A; }
+  .pill-pax    { background: var(--pink-bg); color: var(--pink-txt); }
+  .pill-time   { background: var(--warn-bg); color: var(--warn-txt); }
+  .pill-setup  { background: var(--gray-bg); color: var(--gray-txt); }
+  .pill-catering { background: var(--success-bg); color: var(--success-txt); }
+  .pill-av     { background: #EDE8FC; color: #3A2080; }
+  .event-footer { display: flex; gap: 20px; flex-wrap: wrap; margin-top: .75rem; padding-top: .65rem; border-top: 0.5px solid var(--border-light); }
+  .ef-item { font-size: 12px; color: var(--text-muted); }
+  .ef-item strong { color: var(--text-primary); font-weight: 500; }
+
+  /* ── Alerts ── */
+  .alerts { display: flex; flex-direction: column; gap: 7px; }
+  .al {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: .65rem .9rem;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .al.r { background: var(--danger-bg); color: var(--danger-txt); }
+  .al.w { background: var(--warn-bg); color: var(--warn-txt); }
+  .al.i { background: var(--info-bg); color: var(--info-txt); }
+  .al.g { background: var(--success-bg); color: var(--success-txt); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot.r { background: #C0392B; } .dot.w { background: #D4880A; }
+  .dot.i { background: #2563EB; } .dot.g { background: #1F7A1F; }
+
+  /* ── Progress bars ── */
+  .prog-bar { height: 5px; background: var(--border-light); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 3px; }
+
+  /* ── 7-day grid ── */
+  .week-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; text-align: center; }
+  .day-col { display: flex; flex-direction: column; gap: 5px; }
+  .day-label { font-size: 11px; color: var(--text-muted); }
+  .day-label.today { color: var(--gold); font-weight: 500; }
+  .day-events { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .day-rev { font-size: 11px; font-weight: 500; padding: 3px 6px; border-radius: 5px; }
+
+  /* ── VIP table ── */
+  .vip-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 0.5px solid var(--border-light); font-size: 13px; }
+  .vip-row:last-child { border-bottom: none; }
+  .vip-name { font-weight: 500; }
+  .vip-role { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── Venue grid ── */
+  .venue-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border-light);
+    font-size: 13px;
+  }
+  .venue-row:last-child { border-bottom: none; }
+  .venue-name { font-weight: 400; color: var(--text-primary); }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center; font-size: 11px; color: var(--text-muted);
+    padding: 2rem;
+    border-top: 0.5px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  hr.div { border: none; border-top: 0.5px solid var(--border); margin: .5rem 0 0; }
+
+  @media (max-width: 640px) {
+    .two, .three { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; gap: .75rem; }
+    .header-right { text-align: left; }
+    .week-grid { grid-template-columns: repeat(4,1fr); }
+    .week-grid .day-col:nth-child(5),
+    .week-grid .day-col:nth-child(6),
+    .week-grid .day-col:nth-child(7) { display: none; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-left">
+    <div class="hotel-monogram">S&M</div>
+    <div class="header-text">
+      <div class="hotel-name">Sun &amp; Moon Riverside Hotel</div>
+      <div class="hotel-sub">Phnom Penh · MICE &amp; Events Property</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="greeting">Good morning, Chairman</div>
+    <div class="date-time" id="live-time">Saturday, 18 April 2026 · 07:00</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ── HOTEL SNAPSHOT ── -->
+  <div class="sec">Hotel snapshot — today</div>
+  <div class="metrics">
+    <div class="metric"><div class="lbl">Occupancy</div><div class="val">84%</div><div class="sub up">▲ 6% vs last Sat</div></div>
+    <div class="metric"><div class="lbl">ADR</div><div class="val">$224</div><div class="sub up">▲ $18 vs last week</div></div>
+    <div class="metric"><div class="lbl">RevPAR</div><div class="val">$188</div><div class="sub up">▲ 8% vs last week</div></div>
+    <div class="metric"><div class="lbl">Revenue (MTD)</div><div class="val">$91K</div><div class="sub up">103% of target</div></div>
+    <div class="metric"><div class="lbl">Rooms sold</div><div class="val">168</div><div class="sub neu">of 200 total</div></div>
+    <div class="metric"><div class="lbl">EBITDA margin</div><div class="val">22%</div><div class="sub up">▲ 2pp vs budget</div></div>
+  </div>
+
+  <!-- ── MICE EVENTS OF THE DAY ── -->
+  <div class="sec">MICE — Events of the day</div>
+
+  <div class="event-card">
+    <div class="event-header">
+      <div>
+        <div class="event-name">International Pharma Leadership Summit</div>
+        <div class="event-meta">Organiser: Novara Group Asia &nbsp;·&nbsp; PIC: Banquet Mgr. Sothea Keo</div>
+      </div>
+      <span class="badge bi">Conference</span>
+    </div>
+    <div class="event-pills">
+      <span class="pill pill-room">Grand Ballroom A+B</span>
+      <span class="pill pill-pax">320 pax</span>
+      <span class="pill pill-time">08:00 – 18:30</span>
+      <span class="pill pill-setup">Theatre setup</span>
+      <span class="pill pill-catering">Coffee breaks ×3 + Gala dinner</span>
+      <span class="pill pill-av">Full AV + live streaming</span>
+    </div>
+    <div class="event-footer">
+      <div class="ef-item">Contracted revenue: <strong>$28,400</strong></div>
+      <div class="ef-item">Rooms on-hold: <strong>48 rooms</strong></div>
+      <div class="ef-item">Setup: <span class="badge bo">Ready</span></div>
+      <div class="ef-item">BEO signed: <span class="badge bo">Yes</span></div>
+    </div>
+  </div>
+
+  <div class="event-card">
+    <div class="event-header">
+      <div>
+        <div class="event-name">Khmer Heritage Wedding — Chan &amp; Lyna</div>
+        <div class="event-meta">Organiser: Direct client &nbsp;·&nbsp; PIC: Events Coord. Dara Pov</div>
+      </div>
+      <span class="badge bp">Wedding</span>
+    </div>
+    <div class="event-pills">
+      <span class="pill pill-room">River Terrace + Crystal Hall</span>
+      <span class="pill pill-pax">250 pax</span>
+      <span class="pill pill-time">17:00 – 23:00</span>
+      <span class="pill pill-setup">Banquet rounds</span>
+      <span class="pill pill-catering">6-course set menu</span>
+      <span class="pill pill-av">Sound + LED backdrop</span>
+    </div>
+    <div class="event-footer">
+      <div class="ef-item">Contracted revenue: <strong>$16,200</strong></div>
+      <div class="ef-item">Accommodation: <strong>22 rooms</strong></div>
+      <div class="ef-item">Setup: <span class="badge bw">In progress</span></div>
+      <div class="ef-item">BEO signed: <span class="badge bo">Yes</span></div>
+    </div>
+  </div>
+
+  <div class="event-card">
+    <div class="event-header">
+      <div>
+        <div class="event-name">Ministry of Commerce — Board Retreat (Day 2)</div>
+        <div class="event-meta">Organiser: Gov. affairs office &nbsp;·&nbsp; PIC: Sales Mgr. Virak Heng</div>
+      </div>
+      <span class="badge bw">Corporate</span>
+    </div>
+    <div class="event-pills">
+      <span class="pill pill-room">Executive Boardroom 1</span>
+      <span class="pill pill-pax">22 pax</span>
+      <span class="pill pill-time">09:00 – 17:00</span>
+      <span class="pill pill-setup">Boardroom setup</span>
+      <span class="pill pill-catering">Working lunch + 2 breaks</span>
+      <span class="pill pill-av">VC / video wall</span>
+    </div>
+    <div class="event-footer">
+      <div class="ef-item">Contracted revenue: <strong>$4,100</strong></div>
+      <div class="ef-item">VIP guests: <span class="badge bi">3 ministers</span></div>
+      <div class="ef-item">Setup: <span class="badge bo">Ready</span></div>
+      <div class="ef-item">Protocol briefing: <span class="badge br">Pending GM sign-off</span></div>
+    </div>
+  </div>
+
+  <!-- ── BANQUET & MICE REVENUE ── -->
+  <div class="sec">Banquet &amp; MICE revenue summary</div>
+  <div class="three">
+    <div class="metric"><div class="lbl">Today's event revenue</div><div class="val">$48.7K</div><div class="sub up">▲ 12% vs last Sat</div></div>
+    <div class="metric"><div class="lbl">MTD MICE revenue</div><div class="val">$312K</div><div class="sub up">107% of target</div></div>
+    <div class="metric"><div class="lbl">Upcoming bookings (7d)</div><div class="val">9 events</div><div class="sub neu">$186K pipeline</div></div>
+    <div class="metric"><div class="lbl">Total covers today</div><div class="val">772</div><div class="sub neu">BQ + restaurants</div></div>
+    <div class="metric"><div class="lbl">BEOs pending sign-off</div><div class="val" style="color:#8B1A1A">2</div><div class="sub dn">Action required</div></div>
+    <div class="metric"><div class="lbl">Deposit outstanding</div><div class="val" style="color:#7A4E00">$6.4K</div><div class="sub dn">1 event overdue</div></div>
+  </div>
+
+  <!-- ── VENUE STATUS ── -->
+  <div class="sec">Venue &amp; function space status</div>
+  <div class="card">
+    <h3>All function spaces — today</h3>
+    <div class="venue-row"><span class="venue-name">Grand Ballroom A+B</span><span class="badge bi">Occupied · Summit</span></div>
+    <div class="venue-row"><span class="venue-name">River Terrace</span><span class="badge bw">Setup · Wedding (PM)</span></div>
+    <div class="venue-row"><span class="venue-name">Crystal Hall</span><span class="badge bw">Setup · Wedding (PM)</span></div>
+    <div class="venue-row"><span class="venue-name">Executive Boardroom 1</span><span class="badge bi">Occupied · Gov. Retreat</span></div>
+    <div class="venue-row"><span class="venue-name">Boardroom 2 &amp; 3</span><span class="badge bo">Available</span></div>
+    <div class="venue-row"><span class="venue-name">Sky Lounge (rooftop)</span><span class="badge bo">Available</span></div>
+    <div class="venue-row"><span class="venue-name">Pre-function lobby</span><span class="badge bw">Partially occupied</span></div>
+  </div>
+
+  <!-- ── PRIORITY ALERTS ── -->
+  <div class="sec">Priority alerts requiring chairman's awareness</div>
+  <div class="alerts">
+    <div class="al r"><div class="dot r"></div><div><strong>Protocol gap:</strong> Ministry of Commerce retreat — VIP security sweep not confirmed. GM sign-off needed before 08:30.</div></div>
+    <div class="al r"><div class="dot r"></div><div><strong>Deposit overdue:</strong> "Tech Startup Demo Day" (22 Apr) — $3,200 deposit unpaid. Sales team to follow up today.</div></div>
+    <div class="al w"><div class="dot w"></div><div><strong>Wedding florist delayed:</strong> Crystal Hall décor delivery ETA 15:00 — setup window is tight before 17:00 event start.</div></div>
+    <div class="al w"><div class="dot w"></div><div><strong>AV rental shortfall:</strong> Summit requested 2 extra LED screens. Supplier confirms by 09:00. Backup sourcing in place.</div></div>
+    <div class="al i"><div class="dot i"></div><div><strong>VIP check-in at 11:00:</strong> Dr. A. Surasak (Summit keynote) — River Suite 801. Welcome amenity and butler assigned.</div></div>
+    <div class="al i"><div class="dot i"></div><div><strong>Media crew on-site:</strong> Summit live stream team (6 persons) — passes and parking cleared by Security.</div></div>
+    <div class="al g"><div class="dot g"></div><div><strong>Post-event revenue confirmed:</strong> Novara Group signed LOI for annual summit 2027. Sales to begin proposal this week.</div></div>
+  </div>
+
+  <!-- ── ARRIVALS & VIPs ── -->
+  <div class="sec">Arrivals, departures &amp; VIP list</div>
+  <div class="two">
+    <div class="card">
+      <h3>Today's movement</h3>
+      <div class="row"><span>Check-ins expected</span><span class="v">54</span></div>
+      <div class="row"><span>Check-outs expected</span><span class="v">40</span></div>
+      <div class="row"><span>Stayovers</span><span class="v">128</span></div>
+      <div class="row"><span>VIP arrivals</span><span class="v"><span class="badge bi">7</span></span></div>
+      <div class="row"><span>Group block (Summit)</span><span class="v">48 rooms</span></div>
+      <div class="row"><span>Complimentary rooms</span><span class="v">3</span></div>
+      <div class="row"><span>Day-use bookings</span><span class="v">6</span></div>
+    </div>
+    <div class="card">
+      <h3>VIP list today</h3>
+      <div class="vip-row"><div><div class="vip-name">Dr. A. Surasak</div><div class="vip-role">Suite 801 · Keynote speaker</div></div><span class="badge bi">Summit</span></div>
+      <div class="vip-row"><div><div class="vip-name">Min. Chan Sophal</div><div class="vip-role">Suite 602 · Government</div></div><span class="badge bw">Retreat</span></div>
+      <div class="vip-row"><div><div class="vip-name">Min. Lim Bunna</div><div class="vip-role">Suite 604 · Government</div></div><span class="badge bw">Retreat</span></div>
+      <div class="vip-row"><div><div class="vip-name">Min. Prak Sokha</div><div class="vip-role">Suite 606 · Government</div></div><span class="badge bw">Retreat</span></div>
+      <div class="vip-row"><div><div class="vip-name">Bride &amp; Groom (Chan/Lyna)</div><div class="vip-role">Bridal Suite</div></div><span class="badge bp">Wedding</span></div>
+      <div class="vip-row"><div><div class="vip-name">CEO, Novara Group</div><div class="vip-role">Suite 702 · Event host</div></div><span class="badge bi">Summit</span></div>
+      <div class="vip-row"><div><div class="vip-name">Ambassador Tan W.</div><div class="vip-role">Protocol escort</div></div><span class="badge br">Protocol</span></div>
+    </div>
+  </div>
+
+  <!-- ── F&B & KITCHEN ── -->
+  <div class="sec">F&amp;B &amp; kitchen readiness</div>
+  <div class="two">
+    <div class="card">
+      <h3>Today's F&amp;B output</h3>
+      <div class="row"><span>Summit catering covers</span><span class="v">320</span></div>
+      <div class="row"><span>Wedding dinner covers</span><span class="v">250</span></div>
+      <div class="row"><span>Gov. retreat working lunch</span><span class="v">22</span></div>
+      <div class="row"><span>Restaurant covers (est.)</span><span class="v">~180</span></div>
+      <div class="row"><span>Total covers today</span><span class="v" style="font-size:16px;color:var(--gold)">772</span></div>
+      <div class="row"><span>Food cost % (yesterday)</span><span class="v">31%</span></div>
+    </div>
+    <div class="card">
+      <h3>Kitchen status</h3>
+      <div class="row"><span>Executive Chef on duty</span><span class="badge bo">Confirmed</span></div>
+      <div class="row"><span>Banquet pre-prep</span><span class="badge bo">On track</span></div>
+      <div class="row"><span>Wedding menu confirmed</span><span class="badge bo">Yes</span></div>
+      <div class="row"><span>Special dietary (Summit)</span><span class="badge bw">8 requests</span></div>
+      <div class="row"><span>Halal cert. displayed</span><span class="badge bo">Yes</span></div>
+      <div class="row"><span>Supplier delivery</span><span class="badge bw">1 pending</span></div>
+    </div>
+  </div>
+
+  <!-- ── HOUSEKEEPING & ENGINEERING ── -->
+  <div class="sec">Property readiness</div>
+  <div class="two">
+    <div class="card">
+      <h3>Housekeeping</h3>
+      <div class="row"><span>Rooms to service</span><span class="v">40</span></div>
+      <div class="row"><span>Clean &amp; ready</span><span class="badge bo">31 rooms</span></div>
+      <div class="row"><span>Out of order</span><span class="badge br">2 rooms</span></div>
+      <div class="row"><span>VIP rooms inspected</span><span class="badge bo">7 / 7</span></div>
+      <div class="row"><span>Event linen ready</span><span class="badge bo">Yes</span></div>
+      <div class="row"><span>Turndown team</span><span class="v">18:00 scheduled</span></div>
+    </div>
+    <div class="card">
+      <h3>Engineering &amp; facilities</h3>
+      <div class="row"><span>Open work orders</span><span class="badge bw">5</span></div>
+      <div class="row"><span>Critical (event spaces)</span><span class="badge bo">0</span></div>
+      <div class="row"><span>A/C — ballroom</span><span class="badge bo">Operational</span></div>
+      <div class="row"><span>Generator test</span><span class="v">07:30 scheduled</span></div>
+      <div class="row"><span>Fire system — ballroom</span><span class="badge bo">Cleared</span></div>
+      <div class="row"><span>Internet / AV infra</span><span class="badge bo">All up</span></div>
+    </div>
+  </div>
+
+  <!-- ── DEPARTMENT KPIs ── -->
+  <div class="sec">Department KPI health — month to date</div>
+  <div class="cards">
+    <div class="card">
+      <h3>Sales &amp; marketing</h3>
+      <div class="row"><span>Room revenue vs target</span><span class="badge bo">103%</span></div>
+      <div class="row"><span>MICE bookings vs target</span><span class="badge bo">107%</span></div>
+      <div class="row"><span>Corporate accounts active</span><span class="v">24</span></div>
+      <div class="row"><span>New MICE leads (MTD)</span><span class="v">11</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:84%;background:#2A6E1F"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:5px">Target attainment: 84%</div>
+    </div>
+    <div class="card">
+      <h3>Front office</h3>
+      <div class="row"><span>Check-in speed (avg)</span><span class="v">4.2 min</span></div>
+      <div class="row"><span>NPS score (7-day)</span><span class="badge bo">74</span></div>
+      <div class="row"><span>Upsell revenue (MTD)</span><span class="v">$4,120</span></div>
+      <div class="row"><span>Walk-in conversion</span><span class="v">38%</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:78%;background:#2A6E1F"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:5px">Target attainment: 78%</div>
+    </div>
+    <div class="card">
+      <h3>Banquet &amp; events</h3>
+      <div class="row"><span>Events delivered MTD</span><span class="v">18</span></div>
+      <div class="row"><span>Client satisfaction avg</span><span class="badge bo">4.7 / 5</span></div>
+      <div class="row"><span>BEO accuracy rate</span><span class="badge bo">96%</span></div>
+      <div class="row"><span>Post-event complaints</span><span class="badge bo">0</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:92%;background:#2A6E1F"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:5px">Target attainment: 92%</div>
+    </div>
+    <div class="card">
+      <h3>Finance snapshot</h3>
+      <div class="row"><span>Cash position (all accounts)</span><span class="v">$214K</span></div>
+      <div class="row"><span>Labour cost %</span><span class="badge bw">34% / 30% tgt</span></div>
+      <div class="row"><span>Payables due this week</span><span class="v">$18,400</span></div>
+      <div class="row"><span>Budget variance (MTD)</span><span class="badge bo">+$6.2K</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:88%;background:#2A6E1F"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:5px">Target attainment: 88%</div>
+    </div>
+  </div>
+
+  <!-- ── STAFFING ── -->
+  <div class="sec">Staffing &amp; guest experience</div>
+  <div class="two">
+    <div class="card">
+      <h3>On-shift summary</h3>
+      <div class="row"><span>Total staff on duty</span><span class="v">88</span></div>
+      <div class="row"><span>Banquet &amp; events crew</span><span class="v">24</span></div>
+      <div class="row"><span>Called out today</span><span class="badge br">3</span></div>
+      <div class="row"><span>Positions uncovered</span><span class="badge bw">1 (F&amp;B runner)</span></div>
+      <div class="row"><span>Overtime flagged</span><span class="badge bw">4 staff</span></div>
+      <div class="row"><span>External contractors</span><span class="v">18 (AV + décor)</span></div>
+    </div>
+    <div class="card">
+      <h3>Guest experience</h3>
+      <div class="row"><span>Open guest complaints</span><span class="badge bw">1</span></div>
+      <div class="row"><span>Avg response time</span><span class="v">7 min</span></div>
+      <div class="row"><span>Positive reviews (24h)</span><span class="badge bo">11</span></div>
+      <div class="row"><span>Negative reviews (24h)</span><span class="badge br">1</span></div>
+      <div class="row"><span>Online rating (TripAdvisor)</span><span class="v">4.5</span></div>
+      <div class="row"><span>Repeat guests today</span><span class="v">14</span></div>
+    </div>
+  </div>
+
+  <!-- ── 7-DAY PIPELINE ── -->
+  <div class="sec">7-day event pipeline</div>
+  <div class="card" style="overflow-x:auto">
+    <div style="min-width:500px">
+      <div class="week-grid">
+        <div class="day-col">
+          <div class="day-label today">Sat 18</div>
+          <div class="day-events">3</div>
+          <div class="day-rev bi badge">$48.7K</div>
+        </div>
+        <div class="day-col">
+          <div class="day-label">Sun 19</div>
+          <div class="day-events">1</div>
+          <div class="day-rev bp badge">$9.2K</div>
+        </div>
+        <div class="day-col">
+          <div class="day-label">Mon 20</div>
+          <div class="day-events">2</div>
+          <div class="day-rev bo badge">$22.1K</div>
+        </div>
+        <div class="day-col">
+          <div class="day-label">Tue 21</div>
+          <div class="day-events">0</div>
+          <div class="day-rev bg badge">—</div>
+        </div>
+        <div class="day-col">
+          <div class="day-label">Wed 22</div>
+          <div class="day-events">2</div>
+          <div class="day-rev bw badge">$31.4K</div>
+        </div>
+        <div class="day-col">
+          <div class="day-label">Thu 23</div>
+          <div class="day-events">1</div>
+          <div class="day-rev bo badge">$14.8K</div>
+        </div>
+        <div class="day-col">
+          <div class="day-label">Fri 24</div>
+          <div class="day-events">3</div>
+          <div class="day-rev bi badge">$59.3K</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  Sun &amp; Moon Riverside Hotel · Chairman Dashboard · Version 1.0 · Confidential — Internal Use Only
+</div>
+
+<script>
+  function updateTime() {
+    const now = new Date();
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const d = days[now.getDay()];
+    const m = months[now.getMonth()];
+    const date = now.getDate();
+    const yr = now.getFullYear();
+    const h = String(now.getHours()).padStart(2,'0');
+    const min = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('live-time').textContent = `${d}, ${date} ${m} ${yr} · ${h}:${min}`;
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+</script>
+
+</body>
+</html>
